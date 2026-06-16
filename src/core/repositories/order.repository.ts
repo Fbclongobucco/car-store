@@ -1,0 +1,10 @@
+
+import type { Order } from "../model/Order.js";
+
+export interface OrderRepository {
+	create(order: Order): Promise<void>;
+	findById(id: string): Promise<Order | null>;
+	findAll(): Promise<Order[]>;
+	update(order: Order): Promise<void>;
+	delete(id: string): Promise<void>;
+}
